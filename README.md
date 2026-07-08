@@ -27,11 +27,13 @@ gleam new server
  ┊   ┣─┄gleam.toml
  ┊   ┣─┄src
  ┊   ┗─┄test
+ ┊
  ┣─┄┄server
  ┊   ┊
  ┊   ┣─┄gleam.toml
  ┊   ┣─┄src
  ┊   ┗─┄test
+ ┊
  ┗─┄┄shared
      ┊
      ┣─┄gleam.toml
@@ -41,3 +43,12 @@ gleam new server
 10 directories, 3 files
 
 ```
+---
+
+## libs
+
+```zsh
+gleam add lustre wisp squirrel mist envoy
+```
+
+---
