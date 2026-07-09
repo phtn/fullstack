@@ -1,39 +1,51 @@
-import gleam/dynamic/decode
 import gleam/io
+import shared/user
 import sql/queries
 import sqlight
 
-pub type User {
-  User(id: Int, name: String, email: String)
+const database_path = "fullstack.sqlite3"
+type U = user.User
+
+pub fn get_user(conn: sqlight.Connection, id: Int) -> List(U) {
+  let assert Ok(user) =
+    sqlight.query(
+      queries.get_user,
+      on: conn,
+      with: [sqlight.int(id)],
+      expecting: user.row_decoder(),
+    )
+  user
 }
 
-const database_path = "fullstack.sqlite3"
+pub fn list_users(conn: sqlight.Connection) -> List(U) {
+  let assert Ok(users) =
+    sqlight.query(
+      queries.list_users,
+      on: conn,
+      with: [],
+      expecting: user.row_decoder(),
+    )
+  users
+}
 
 pub fn seed() {
   use conn <- sqlight.with_connection(database_path)
 
-  let assert Ok(seed) = sqlight.exec(queries.insert_user, conn)
+  let assert Ok(seeded) = sqlight.exec(queries.insert_user, conn)
 
   io.println("seed successful")
-  seed
+  seeded
 }
 
-pub fn verify() {
+pub fn verify() -> List(U) {
   use conn <- sqlight.with_connection(database_path)
 
-  let record = {
-    use id <- decode.field(0, decode.int)
-    use name <- decode.field(1, decode.string)
-    use email <- decode.field(2, decode.string)
-    decode.success(#(id, name, email))
-  }
-
-  let assert Ok(users) =
+  let assert Ok(row) =
     sqlight.query(
-      "select id, name, email from users where email = ?",
+      queries.get_user_by_email,
       on: conn,
       with: [sqlight.text("one.48th@whitehouse.gov")],
-      expecting: record,
+      expecting: user.row_decoder(),
     )
-  users
+  row
 }
