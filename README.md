@@ -4,7 +4,7 @@
 
 - Frontend Gleam 
 - Backend Gleam
-- Database Postgres
+- Database Sqlight
 
 ---
 
@@ -45,10 +45,11 @@ gleam new server
 ```
 ---
 
-## libs
+## deps
 
 ```zsh
-gleam add lustre wisp squirrel mist envoy
+gleam add lustre wisp squirrel mist envoy sqlight
+gleam add gleam_erlang gleam_http
 ```
 
 ---
